@@ -1,0 +1,44 @@
+{
+  "algorithm": "hkdf-blake2s-256",
+  "family": "KDF",
+  "generated_at": "2026-09-24T18:41:15Z",
+  "reference_implementations": {
+    "python": {
+      "library": "hashlib/hmac/cryptography",
+      "output": "96878072519d63a8a15dff0af0d89d1b94627177d449abe7872a7609c6d1b4ab",
+      "test_input_hex": "74657374206d65737361676520666f722067726f756e64207472757468"
+    },
+    "javascript": {
+      "library": "node:crypto",
+      "reference": "node:crypto hkdfSync()"
+    },
+    "rust": {
+      "library": "ring/sha2/cryptography",
+      "reference": "ring::hkdf"
+    }
+  },
+  "mathematical_properties": {
+    "algorithm": "hkdf-blake2s-256",
+    "family": "KDF",
+    "properties": {
+      "key_derivation": true,
+      "salt_required": true,
+      "deterministic_for_same_inputs": true
+    }
+  },
+  "edge_cases": {
+    "empty_input": "valid input, produces output per specification",
+    "single_byte_input": "valid input",
+    "max_size_input": "implementation-dependent maximum",
+    "zero_iterations": "minimum iteration count",
+    "empty_password": "valid but weak"
+  },
+  "performance_benchmarks": {
+    "keygen_target_ms": "100-1000 for password hashing",
+    "note": "Intentionally slow; targets are minimum work factors"
+  },
+  "ground_truth_verified": true,
+  "verified_outputs": {
+    "python": "96878072519d63a8a15dff0af0d89d1b94627177d449abe7872a7609c6d1b4ab"
+  }
+}
