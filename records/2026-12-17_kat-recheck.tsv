@@ -1,0 +1,10 @@
+folder	family	result	stored_first_8_bytes	recomputed_first_8_bytes	openssl_command
+algo-hkdf-blake2b-256	KDF	not_rechecked			
+algo-hkdf-blake2s-256	KDF	not_rechecked			
+algo-hkdf-sha-256	KDF	match	807a925cc83fa1da	807a925cc83fa1da	openssl kdf -keylen 32 -kdfopt digest:SHA256 -kdfopt key:password -kdfopt salt:saltsaltsaltsalt -kdfopt info:ground truth HKDF
+algo-hkdf-sha-384	KDF	match	044bb6632df7b546	044bb6632df7b546	openssl kdf -keylen 32 -kdfopt digest:SHA384 -kdfopt key:password -kdfopt salt:saltsaltsaltsalt -kdfopt info:ground truth HKDF
+algo-hkdf-sha-512	KDF	match	a6c66e97680f21d7	a6c66e97680f21d7	openssl kdf -keylen 32 -kdfopt digest:SHA512 -kdfopt key:password -kdfopt salt:saltsaltsaltsalt -kdfopt info:ground truth HKDF
+algo-pbkdf2-hmac-sha-1	KDF	match	d855b0fe80bb4d09	d855b0fe80bb4d09	openssl kdf -keylen 32 -kdfopt digest:SHA1 -kdfopt pass:password -kdfopt salt:saltsaltsaltsalt -kdfopt iter:1000 PBKDF2
+algo-pbkdf2-hmac-sha-256	KDF	match	f275fb870144cc80	f275fb870144cc80	openssl kdf -keylen 32 -kdfopt digest:SHA256 -kdfopt pass:password -kdfopt salt:saltsaltsaltsalt -kdfopt iter:1000 PBKDF2
+algo-pbkdf2-hmac-sha-512	KDF	match	ef5e6ba88af97573	ef5e6ba88af97573	openssl kdf -keylen 32 -kdfopt digest:SHA512 -kdfopt pass:password -kdfopt salt:saltsaltsaltsalt -kdfopt iter:1000 PBKDF2
+algo-scrypt	KDF	match	18cffca65553358d	18cffca65553358d	openssl kdf -keylen 32 -kdfopt pass:password -kdfopt salt:saltsaltsaltsalt -kdfopt n:16384 -kdfopt r:8 -kdfopt p:1 SCRYPT
